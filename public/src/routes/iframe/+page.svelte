@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { formatEvent } from '$lib';
 	import { onMount } from 'svelte';
 
 	$: iframeUrl = ""
@@ -24,20 +25,18 @@
 	let iframe: HTMLIFrameElement;
 
 	function onApplyTimeRange() {
-		const url = new URL(iframe.src);
-		url.searchParams.set("tr", "P4D");
-		url.searchParams.set("grain", "hour");
-		iframe.src = url.toString();
+		const targetOrigin = new URL(iframeUrl).origin;
+		iframe.contentWindow?.postMessage({
+			method: "setState",
+			params: "tr=P4D&grain=hour",
+		}, targetOrigin);
 	}
 
 	onMount(() => {
 		fetchUrl();
-		const listener = (event) => {
-			console.log(event.data);
-		}
-		window.addEventListener("message", listener);
+		window.addEventListener("message", formatEvent);
 		return () => {
-			window.removeEventListener("message", listener);
+			window.removeEventListener("message", formatEvent);
 		}
 	})
 </script>

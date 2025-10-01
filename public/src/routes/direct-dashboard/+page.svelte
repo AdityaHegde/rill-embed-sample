@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { formatEvent } from '$lib';
 	import { onMount } from 'svelte';
 
 	$: iframeUrl = ""
@@ -6,8 +7,7 @@
 		const resp = await fetch("http://localhost:3002/api/rill/iframe", {
 			method: "POST",
 			body: JSON.stringify({
-				resource: "AdBids_canvas_explore",
-				type: "rill.runtime.v1.Canvas"
+				resource: "AdBids_metrics_explore",
 			}),
 			headers: {
 				"Content-Type": "application/json",
@@ -21,16 +21,13 @@
 
 	onMount(() => {
 		fetchUrl();
-		const listener = (event) => {
-			console.log(event.data);
-		}
-		window.addEventListener("message", listener);
+		window.addEventListener("message", formatEvent);
 		return () => {
-			window.removeEventListener("message", listener);
+			window.removeEventListener("message", formatEvent);
 		}
 	})
 </script>
 
 {#if iframeUrl}
-	<iframe title="rill" src={iframeUrl} style="width:100%;height:1200px;" ></iframe>
+	<iframe title="rill" src={iframeUrl} style="width:100%;height:600px;" ></iframe>
 {/if}

@@ -1,1 +1,3 @@
-// place files you want to import through the `$lib` alias in this folder.
+export function formatEvent({data: {method, params}}: { data: { method: string, params: unknown}}) {
+	console.log(`[${method}]`, params ?? "")
+}
